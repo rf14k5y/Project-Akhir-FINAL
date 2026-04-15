@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Tangkap Buah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="info">
+    <div id="scoreBox">Skor: 0</div>
+    <div id="livesBox">❤️❤️❤️❤️❤️</div>
+</div>
+
+<div id="startScreen">
+    <div class="box">
+        <h1>Game Tangkap Buah</h1>
+        <button onclick="startGame()">▶ Mulai Game</button>
+    </div>
+</div>
+
+<div id="gameArea">
+    <div id="bg"></div>
+
+    <img id="basket" src="img/keranjang.png">
+    <img id="fruit" src="img/buah1.png">
+</div>
+
+<div id="gameOver">
+    <div class="box">
+        <h2>Game Over</h2>
+        <p id="finalScore"></p>
+        <button onclick="restartGame()">Main Lagi</button>
+    </div>
+</div>
+
+<audio id="catchSound" src="sound/tangkap.mp3"></audio>
+<audio id="loseSound" src="sound/gagal.mp3"></audio>
+<audio id="bgMusic" src="sound/bg.mp3" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

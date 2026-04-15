@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#info {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+#scoreBox {
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+#livesBox {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+}
+
+#gameArea {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+#bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background: url("img/bg.png") center/cover no-repeat;
+
+    filter: blur(10px) brightness(0.9);
+    transition: 0.5s;
+    z-index: 0;
+}
+
+#bg.night {
+    background: url("img/bg-night.png") center/cover no-repeat;
+    filter: blur(12px) brightness(0.4);
+}
+
+#basket, #fruit {
+    position: absolute;
+    z-index: 2;
+}
+
+#basket {
+    width: 55px;
+    bottom: 10px;
+    left: 160px;
+}
+
+#fruit {
+    width: 40px;
+}
+
+#startScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+#gameOver {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.7);
+    z-index: 99999;
+}
+
+#gameOver.show {
+    display: flex;
+}
+
+#gameOver .box {
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+
+    background: linear-gradient(45deg, #ff6a00, #ee0979);
+
+    cursor: pointer;
+    transition: 0.3s;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    animation: glow 1s infinite alternate;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #ff6a00; }
+    to { box-shadow: 0 0 25px #ee0979; }
+}
